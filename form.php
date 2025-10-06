@@ -1,3 +1,13 @@
+<?php
+  session_start();
+
+  // CSRFトークン作成
+  if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+  }
+  $token = $_SESSION['csrf_token'];
+?>
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -9,8 +19,11 @@
   <h1>お問い合わせフォーム</h1>
 
   <form action="mail.php" method="POST">
+    <!-- SCRFトークン -->
+    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($token, ENT_QUOTES, 'UTF-8'); ?>">
+    
     <div class="form-group">
-      <label for="name">お名前<span class="required">※</span></label>
+      <label for="name">氏名<span class="required">※</span></label>
       <input type="text" id="name" name="name" required>
     </div>
 
